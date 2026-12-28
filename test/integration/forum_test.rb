@@ -61,6 +61,21 @@ class ForumTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "escapes and encodes user text in Slack notifications" do
+    users(:one).update!(name: "<!channel>")
+    forum_threads(:hello).update!(title: "<https://example.com|Click> R&D 1+1 100%22")
+
+    [
+      -> { SimpleDiscussion::ForumThreadNotificationJob.perform_now(forum_threads(:hello)) },
+      -> { SimpleDiscussion::ForumPostNotificationJob.perform_now(forum_posts(:hello)) }
+    ].each do |job|
+      payload = capture_slack_payload(&job)
+
+      assert_includes payload["pretext"], "|&lt;https://example.com|Click&gt; R&amp;D 1+1 100%22>"
+      assert_equal ["&lt;https://example.com|Click&gt; R&amp;D 1+1 100%22", "&lt;!channel&gt;"], payload["fields"].pluck("value")
+    end
+  end
+
   test "destroying a thread destroys its posts and subscriptions" do
     thread = forum_threads(:hello)
     thread.toggle_subscription(users(:one))
@@ -70,5 +85,28 @@ class ForumTest < ActionDispatch::IntegrationTest
         thread.destroy!
       end
     end
+  end
+
+  private
+
+  # Runs the block with the Slack webhook pointed at a local server, and returns the payload Slack would read
+  def capture_slack_payload
+    server = TCPServer.new("127.0.0.1", 0)
+    request = Thread.new do
+      client = server.accept
+      length = client.gets("\r\n\r\n")[/content-length: (\d+)/i, 1].to_i
+      body = client.read(length)
+      client.write "HTTP/1.1 200 OK\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+      client.close
+      body
+    end
+
+    original = SimpleDiscussion::Slack.method(:webhook_url)
+    SimpleDiscussion::Slack.define_singleton_method(:webhook_url) { "http://127.0.0.1:#{server.addr[1]}" }
+    yield
+    JSON.parse(URI.decode_www_form(request.value).to_h["payload"])
+  ensure
+    SimpleDiscussion::Slack.define_singleton_method(:webhook_url, original)
+    server.close
   end
 end

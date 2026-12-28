@@ -19,18 +19,20 @@ class SimpleDiscussion::ForumPostNotificationJob < ApplicationJob
     return if slack_webhook_url.blank?
 
     forum_thread = forum_post.forum_thread
+    title = SimpleDiscussion::Slack.escape(forum_thread.title)
+    user_name = SimpleDiscussion::Slack.escape(forum_post.user.name)
     payload = {
-      fallback: "#{forum_post.user.name} replied to <#{forum_thread_url(forum_thread, anchor: ActionView::RecordIdentifier.dom_id(forum_post))}|#{forum_thread.title}>",
-      pretext: "#{forum_post.user.name} replied to <#{forum_thread_url(forum_thread, anchor: ActionView::RecordIdentifier.dom_id(forum_post))}|#{forum_thread.title}>",
+      fallback: "#{user_name} replied to <#{forum_thread_url(forum_thread, anchor: ActionView::RecordIdentifier.dom_id(forum_post))}|#{title}>",
+      pretext: "#{user_name} replied to <#{forum_thread_url(forum_thread, anchor: ActionView::RecordIdentifier.dom_id(forum_post))}|#{title}>",
       fields: [
         {
           title: "Thread",
-          value: forum_thread.title,
+          value: title,
           short: true
         },
         {
           title: "Posted By",
-          value: forum_post.user.name,
+          value: user_name,
           short: true
         }
       ],

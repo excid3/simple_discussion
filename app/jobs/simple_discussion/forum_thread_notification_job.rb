@@ -17,18 +17,20 @@ class SimpleDiscussion::ForumThreadNotificationJob < ApplicationJob
     return if slack_webhook_url.blank?
 
     forum_post = forum_thread.forum_posts.first
+    title = SimpleDiscussion::Slack.escape(forum_thread.title)
+    user_name = SimpleDiscussion::Slack.escape(forum_post.user.name)
     payload = {
-      fallback: "A new discussion was started: <#{forum_thread_url(forum_thread, anchor: ActionView::RecordIdentifier.dom_id(forum_post))}|#{forum_thread.title}>",
-      pretext: "A new discussion was started: <#{forum_thread_url(forum_thread, anchor: ActionView::RecordIdentifier.dom_id(forum_post))}|#{forum_thread.title}>",
+      fallback: "A new discussion was started: <#{forum_thread_url(forum_thread, anchor: ActionView::RecordIdentifier.dom_id(forum_post))}|#{title}>",
+      pretext: "A new discussion was started: <#{forum_thread_url(forum_thread, anchor: ActionView::RecordIdentifier.dom_id(forum_post))}|#{title}>",
       fields: [
         {
           title: "Thread",
-          value: forum_thread.title,
+          value: title,
           short: true
         },
         {
           title: "Posted By",
-          value: forum_post.user.name,
+          value: user_name,
           short: true
         }
       ],
