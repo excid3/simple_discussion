@@ -10,7 +10,7 @@ class SimpleDiscussion::UserMailer < ApplicationMailer
     @recipient = recipient
 
     mail(
-      to: "#{@recipient.name} <#{@recipient.email}>",
+      to: email_address_with_name(@recipient.email, @recipient.name),
       subject: @forum_thread.title
     )
   end
@@ -21,7 +21,7 @@ class SimpleDiscussion::UserMailer < ApplicationMailer
     @recipient = recipient
 
     mail(
-      to: "#{@recipient.name} <#{@recipient.email}>",
+      to: email_address_with_name(@recipient.email, @recipient.name),
       subject: "New post in #{@forum_thread.title}"
     )
   end

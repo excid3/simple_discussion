@@ -5,6 +5,8 @@
 * Require Font Awesome 6.7+. If your app pins `font-awesome-sass` to 5.x, update it. If your own stylesheets use Font Awesome's Sass, import `font-awesome` there and remove `font-awesome-sprockets`
 * Escape thread titles and user names in Slack notifications, so they can't add links or mentions like `<!channel>`
 * Fix Slack notifications for text with characters like `+` and `%`
+* Fix notification emails raising an error since 1.3.0 because of the removed gravatar dependency
+* Fix notification emails going to extra recipients when a user's name has a comma
 * Destroy a thread's posts and subscriptions along with it, instead of raising a foreign key error
 
 ### 1.3.0

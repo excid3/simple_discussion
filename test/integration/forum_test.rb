@@ -61,6 +61,17 @@ class ForumTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "sends notification emails only to the recipient, even with a comma in their name" do
+    users(:two).update!(name: "other@example.com, Bob")
+
+    [
+      SimpleDiscussion::UserMailer.new_thread(forum_threads(:hello), users(:two)),
+      SimpleDiscussion::UserMailer.new_post(forum_posts(:hello), users(:two))
+    ].each do |mail|
+      assert_equal ["second@example.com"], mail.to
+    end
+  end
+
   test "escapes and encodes user text in Slack notifications" do
     users(:one).update!(name: "<!channel>")
     forum_threads(:hello).update!(title: "<https://example.com|Click> R&D 1+1 100%22")
