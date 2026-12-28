@@ -56,7 +56,15 @@ Add the following line to your `config/routes.rb` file:
 mount SimpleDiscussion::Engine => "/forum"
 ```
 
-Lastly, add the CSS to your `application.css` to load some default styles. This needs Sprockets (`sprockets-rails`), as Propshaft does not compile Sass.
+Lastly, add the CSS to load some default styles.
+
+With Propshaft, add this to your layout's `<head>`, before your own stylesheets:
+
+```erb
+<%= stylesheet_link_tag "simple_discussion" %>
+```
+
+With Sprockets, add this to your `application.css`:
 
 ```scss
 *= require simple_discussion

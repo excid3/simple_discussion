@@ -10,13 +10,19 @@ end
 
 appraise "rails-8-0" do
   gem "rails", "~> 8.0.0"
+  remove_gem "sprockets-rails"
+  gem "propshaft"
   gem "json", "< 3"
 end
 
 appraise "rails-8-1" do
   gem "rails", "~> 8.1.0"
+  remove_gem "sprockets-rails"
+  gem "propshaft"
 end
 
 appraise "rails-main" do
   gem "rails", github: "rails/rails", branch: "main"
+  remove_gem "sprockets-rails"
+  gem "propshaft"
 end
