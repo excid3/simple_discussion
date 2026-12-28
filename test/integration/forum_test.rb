@@ -104,9 +104,9 @@ class ForumTest < ActionDispatch::IntegrationTest
     original = SimpleDiscussion::Slack.method(:webhook_url)
     SimpleDiscussion::Slack.define_singleton_method(:webhook_url) { "http://127.0.0.1:#{server.addr[1]}" }
     yield
+    server.close # Raises in the thread instead of waiting forever if nothing was posted
     JSON.parse(URI.decode_www_form(request.value).to_h["payload"])
   ensure
     SimpleDiscussion::Slack.define_singleton_method(:webhook_url, original)
-    server.close
   end
 end
