@@ -56,7 +56,7 @@ Add the following line to your `config/routes.rb` file:
 mount SimpleDiscussion::Engine => "/forum"
 ```
 
-Lastly, add the CSS to your `application.css` to load some default styles.
+Lastly, add the CSS to your `application.css` to load some default styles. This needs Sprockets (`sprockets-rails`), as Propshaft does not compile Sass.
 
 ```scss
 *= require simple_discussion
@@ -105,7 +105,7 @@ SimpleDiscussion.setup do |config|
 end
 ```
 
-Slack notifications require you to set `simple_discussion_slack_url` in your Rails credentials, or in `config/secrets.yml` before Rails 7.2. If you don't have this value set, it will not attempt Slack notifications even if they are enabled.
+Slack notifications require you to set `simple_discussion_slack_url` in your Rails credentials on Rails 7.2 and newer, or in `config/secrets.yml` on earlier versions. If you don't have this value set, it will not attempt Slack notifications even if they are enabled.
 
 ## Development
 
