@@ -1,11 +1,12 @@
 class ForumThread < ApplicationRecord
   extend FriendlyId
+
   friendly_id :title, use: :slugged
 
   belongs_to :forum_category
   belongs_to :user
-  has_many :forum_posts
-  has_many :forum_subscriptions
+  has_many :forum_posts, dependent: :destroy
+  has_many :forum_subscriptions, dependent: :destroy
   has_many :optin_subscribers, -> { where(forum_subscriptions: {subscription_type: :optin}) }, through: :forum_subscriptions, source: :user
   has_many :optout_subscribers, -> { where(forum_subscriptions: {subscription_type: :optout}) }, through: :forum_subscriptions, source: :user
   has_many :users, through: :forum_posts

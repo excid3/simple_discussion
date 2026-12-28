@@ -105,7 +105,7 @@ SimpleDiscussion.setup do |config|
 end
 ```
 
-Slack notifications require you to set `simple_discussion_slack_url` in your `config/secrets.yml`. If you don't have this value set, it will not attempt Slack notifications even if they are enabled.
+Slack notifications require you to set `simple_discussion_slack_url` in your Rails credentials, or in `config/secrets.yml` before Rails 7.2. If you don't have this value set, it will not attempt Slack notifications even if they are enabled.
 
 ## Development
 
