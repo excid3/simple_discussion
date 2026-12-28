@@ -64,10 +64,10 @@ With Propshaft, add this to your layout's `<head>`, before your own stylesheets:
 <%= stylesheet_link_tag "simple_discussion" %>
 ```
 
-With Sprockets, add this to your `application.css`:
+With Sprockets (`sprockets-rails` 3.3 or newer), add this to your `application.css`:
 
-```scss
-*= require simple_discussion
+```css
+/*= require simple_discussion */
 ```
 
 ## Usage
