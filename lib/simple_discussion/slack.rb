@@ -3,6 +3,12 @@ require "net/http"
 
 module SimpleDiscussion
   class Slack
+    # Rails 7.2 removed secrets
+    def self.webhook_url
+      app = Rails.application
+      (app.respond_to?(:secrets) ? app.secrets : app.credentials).simple_discussion_slack_url
+    end
+
     attr_reader :url
 
     def initialize(url)

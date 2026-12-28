@@ -7,6 +7,7 @@ gem "standardrb"
 gem "devise"
 gem "puma"
 gem "sqlite3"
-gem "rails", "~> 6.0.0"
+gem "rails", branch: "main", git: "https://github.com/rails/rails"
+gem "propshaft"
 
 gemspec path: "../"

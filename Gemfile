@@ -10,4 +10,5 @@ gem "standardrb"
 
 gem "devise"
 gem "puma"
+gem "sprockets-rails"
 gem "sqlite3"

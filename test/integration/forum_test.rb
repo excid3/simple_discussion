@@ -53,4 +53,22 @@ class ForumTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to forum_thread_path(forum_threads(:hello), anchor: dom_id(ForumPost.last))
   end
+
+  test "notifies about new threads and posts with the default settings" do
+    assert_nothing_raised do
+      SimpleDiscussion::ForumThreadNotificationJob.perform_now(forum_threads(:hello))
+      SimpleDiscussion::ForumPostNotificationJob.perform_now(forum_posts(:hello))
+    end
+  end
+
+  test "destroying a thread destroys its posts and subscriptions" do
+    thread = forum_threads(:hello)
+    thread.toggle_subscription(users(:one))
+
+    assert_difference "ForumPost.count", -2 do
+      assert_difference "ForumSubscription.count", -1 do
+        thread.destroy!
+      end
+    end
+  end
 end

@@ -1,16 +1,28 @@
-appraise "rails-5-2" do
-  gem "rails", "~> 5.2.0"
+appraise "rails-7-1" do
+  gem "rails", "~> 7.1.0"
+  gem "json", "< 3"
+  gem "minitest", "< 6"
 end
 
-appraise "rails-6" do
-  gem "rails", "~> 6.0.0"
+appraise "rails-7-2" do
+  gem "rails", "~> 7.2.0"
 end
 
-appraise "rails-6-1" do
-  gem "rails", "~> 6.1.0"
+appraise "rails-8-0" do
+  gem "rails", "~> 8.0.0"
+  remove_gem "sprockets-rails"
+  gem "propshaft"
+  gem "json", "< 3"
 end
 
-appraise "rails-master" do
+appraise "rails-8-1" do
+  gem "rails", "~> 8.1.0"
+  remove_gem "sprockets-rails"
+  gem "propshaft"
+end
+
+appraise "rails-main" do
   gem "rails", github: "rails/rails", branch: "main"
-  gem "devise", github: "ghiculescu/devise", branch: "patch-2"
+  remove_gem "sprockets-rails"
+  gem "propshaft"
 end
