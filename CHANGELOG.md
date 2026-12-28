@@ -1,5 +1,6 @@
 ### Unreleased
 
+* Require Rails 6.1+
 * Fix new post and thread notifications raising an error on Rails 7.2+. The Slack URL is now read from `simple_discussion_slack_url` in your credentials there, because Rails removed secrets
 * Ship the stylesheet as plain CSS, so it works with Propshaft as well as Sprockets. Sprockets apps need `sprockets-rails` 3.3+, and any `@import "simple_discussion.scss"` should drop the extension
 * Require Font Awesome 6.7+. If your app pins `font-awesome-sass` to 5.x, update it. If your own stylesheets use Font Awesome's Sass, import `font-awesome` there and remove `font-awesome-sprockets`

@@ -113,6 +113,12 @@ SimpleDiscussion.setup do |config|
 end
 ```
 
+Both need a host to build links, so set it in each environment, for example in `config/environments/production.rb`:
+
+```ruby
+config.action_mailer.default_url_options = {host: "example.com"}
+```
+
 Slack notifications require you to set `simple_discussion_slack_url` in your Rails credentials on Rails 7.2 and newer, or in `config/secrets.yml` on earlier versions. If you don't have this value set, it will not attempt Slack notifications even if they are enabled.
 
 ## Development
